@@ -4,156 +4,503 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0B1F4D">
+<meta name="theme-color" content="#06172f">
 <title>MicroLink Group of Education | Since 2003</title>
-<meta name="description" content="Build your digital career with MicroLink Group of Education, Hisar. Explore AI courses, computer education and scholarship examinations.">
+<meta name="description" content="Build your digital career with MicroLink Group of Education, Hisar. Computer courses, AI training and scholarship examinations.">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--navy:#0B1F4D;--orange:#FF7A00;--white:#fff}
-html{scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:#07152f;color:#fff;line-height:1.6}
-a{text-decoration:none;color:inherit}
-.top{background:#FF7A00;color:#111;text-align:center;padding:9px;font-size:13px;font-weight:bold}
-header{background:#0B1F4D;padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #ffffff20}
-.logo{font-size:25px;font-weight:900;letter-spacing:1px}
-.logo span{color:var(--orange)}
-nav{display:flex;gap:20px;flex-wrap:wrap;font-size:13px}
-nav a:hover{color:var(--orange)}
-.hero{padding:85px 7%;background:linear-gradient(120deg,#07152f,#102f65);display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:35px;min-height:470px}
-.tag{color:var(--orange);font-weight:bold;letter-spacing:3px;font-size:13px}
-h1{font-size:clamp(38px,6vw,65px);line-height:1.12;margin:18px 0}
-h1 span{color:var(--orange)}
-.hero p{color:#d3dced;max-width:600px;margin-bottom:25px}
-.btn{display:inline-block;padding:13px 23px;background:var(--orange);color:#111;font-weight:bold;border-radius:6px;margin:5px 8px 5px 0}
-.btn.outline{background:transparent;border:1px solid #fff;color:white}
-.hero-box{background:#ffffff10;border:1px solid #ffffff25;border-radius:20px;padding:30px;text-align:center;box-shadow:0 20px 60px #0005}
-.hero-box strong{font-size:65px;color:var(--orange);display:block}
-.hero-box h2{font-size:23px}
-section{padding:65px 7%}
-.section-title{text-align:center;font-size:32px;margin-bottom:12px}
-.section-title span{color:var(--orange)}
-.sub{text-align:center;color:#aebbd2;margin-bottom:35px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.stat,.course,.feature{background:#102448;border:1px solid #ffffff16;padding:23px;border-radius:12px}
-.stat{text-align:center}
-.stat strong{font-size:32px;color:var(--orange);display:block}
-.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.course h3{color:var(--orange);margin-bottom:9px}
-.course p,.feature p{color:#bdc9dc;font-size:14px}
-.course{transition:.25s}
-.course:hover{transform:translateY(-6px);border-color:var(--orange)}
-.scholar{background:linear-gradient(120deg,#122e60,#0b1f4d);text-align:center}
-.scholar h2{font-size:34px;margin-bottom:12px}
-.scholar p{color:#d5deed;margin-bottom:20px}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.feature h3{margin-bottom:8px;color:var(--orange)}
-.contact{text-align:center;background:#102448}
-.contact p{margin:10px;color:#d5deed}
-footer{background:#050e20;text-align:center;padding:28px;color:#aebbd2;font-size:13px}
-footer strong{color:var(--orange)}
-@media(max-width:750px){
-.hero{grid-template-columns:1fr;padding:60px 6%;text-align:center}
-.hero-box{max-width:350px;margin:auto}
-nav{gap:12px}
-.courses,.features{grid-template-columns:1fr 1fr}
-.stats{grid-template-columns:1fr 1fr}
+:root {
+  --navy:#06172f;
+  --navy2:#0b2850;
+  --orange:#ff8500;
+  --blue:#087cff;
+  --white:#ffffff;
+  --muted:#b9c9df;
 }
-@media(max-width:460px){
-header{justify-content:center;text-align:center}
-nav{justify-content:center}
-.courses,.features,.stats{grid-template-columns:1fr}
-section{padding:48px 6%}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:Inter,Arial,sans-serif;
+  background:var(--navy);
+  color:white;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+.container{width:min(1180px,92%);margin:auto}
+
+/* TOP BAR */
+.topbar{
+  background:var(--orange);
+  color:#101010;
+  padding:9px 0;
+  font-size:13px;
+  font-weight:800;
+  text-align:center;
+  letter-spacing:.3px;
+}
+
+/* NAVIGATION */
+header{
+  position:sticky;top:0;z-index:1000;
+  background:rgba(4,20,43,.96);
+  border-bottom:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(12px);
+}
+.nav{
+  min-height:76px;
+  display:flex;align-items:center;
+  justify-content:space-between;gap:20px;
+}
+.logo{font-size:27px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--orange)}
+.logo small{display:block;font-size:11px;letter-spacing:2px;color:#cbd8ea}
+.navlinks{display:flex;align-items:center;gap:24px;font-size:13px;font-weight:700}
+.navlinks a:hover{color:var(--orange)}
+.call{
+  background:var(--orange);color:#111;
+  padding:12px 19px;border-radius:30px;font-weight:900;
+}
+.menu-btn{
+  display:none;background:none;border:0;color:white;
+  font-size:27px;cursor:pointer;
+}
+
+/* HERO */
+.hero{
+  position:relative;min-height:510px;
+  display:flex;align-items:center;
+  background:
+  linear-gradient(90deg,rgba(3,17,39,.98) 0%,rgba(3,17,39,.87) 42%,rgba(3,17,39,.22) 100%),
+  url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+.hero:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 75% 45%,rgba(0,130,255,.25),transparent 40%);
+}
+.hero-content{position:relative;z-index:2;padding:75px 0;max-width:680px}
+.eyebrow{
+  color:var(--orange);font-weight:900;
+  letter-spacing:2px;font-size:14px;margin-bottom:18px;
+}
+.hero h1{
+  font-size:clamp(38px,6vw,70px);
+  line-height:1.04;font-weight:900;
+  text-transform:uppercase;margin-bottom:20px;
+}
+.hero h1 span{
+  color:var(--orange);
+  text-shadow:0 0 25px rgba(255,133,0,.25);
+}
+.hero p{font-size:17px;line-height:1.8;color:#d8e5f5;max-width:570px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}
+.btn{
+  display:inline-block;padding:15px 23px;border-radius:35px;
+  font-weight:900;font-size:14px;transition:.3s;
+}
+.btn-primary{background:var(--orange);color:#101010}
+.btn-outline{border:1px solid white;color:white}
+.btn:hover{transform:translateY(-4px);box-shadow:0 8px 25px #0006}
+
+/* MOVING LIGHT */
+.glow{
+  position:absolute;width:260px;height:260px;border-radius:50%;
+  background:#087cff30;filter:blur(70px);
+  right:8%;top:20%;animation:float 5s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-28px)}
+}
+
+/* STATS */
+.stats{
+  background:#0a2345;border-top:1px solid #17436d;
+  border-bottom:1px solid #17436d;
+}
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  text-align:center;padding:25px 0;gap:15px;
+}
+.stat strong{display:block;color:var(--orange);font-size:29px;font-weight:900}
+.stat span{font-size:13px;color:#d4e1f2}
+
+/* SECTION */
+section{padding:75px 0}
+.section-title{text-align:center;margin-bottom:40px}
+.section-title small{color:var(--orange);font-weight:900;letter-spacing:2px}
+.section-title h2{font-size:clamp(28px,4vw,40px);margin:10px 0}
+.section-title p{color:var(--muted);font-size:14px;line-height:1.7}
+
+/* COURSES */
+.course-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+}
+.course{
+  background:#0b2446;border:1px solid #244568;
+  border-radius:15px;overflow:hidden;transition:.35s;
+}
+.course:hover{
+  transform:translateY(-8px);
+  border-color:var(--orange);
+  box-shadow:0 15px 35px #0005;
+}
+.course img{width:100%;height:155px;object-fit:cover;display:block}
+.course-info{padding:17px}
+.course h3{font-size:16px;margin-bottom:8px}
+.course p{font-size:12px;color:var(--muted);line-height:1.6}
+.course a{display:inline-block;margin-top:13px;color:var(--orange);font-size:12px;font-weight:900}
+
+/* ABOUT */
+.about{background:#091e3a}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.about-img{
+  width:100%;height:360px;object-fit:cover;
+  border-radius:20px;border:2px solid #214b76;
+}
+.about h2{font-size:35px;margin:12px 0 18px}
+.about p{color:var(--muted);line-height:1.9;font-size:14px}
+.about-points{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:22px}
+.point{
+  background:#102d52;padding:14px;border-radius:10px;
+  border-left:3px solid var(--orange);font-size:13px;font-weight:700;
+}
+
+/* SCHOLARSHIP */
+.scholarship{
+  position:relative;overflow:hidden;
+  background:linear-gradient(110deg,#102c50,#06172f 65%,#1c3454);
+  border-top:1px solid #315276;border-bottom:1px solid #315276;
+}
+.scholarship:before{
+  content:"★";position:absolute;right:5%;top:-55px;
+  font-size:260px;color:#ffffff08;
+}
+.scholarship-inner{
+  position:relative;display:flex;align-items:center;
+  justify-content:space-between;gap:30px;
+}
+.scholarship h2{font-size:clamp(27px,4vw,42px);color:var(--orange)}
+.scholarship p{color:#d3e2f5;line-height:1.8;margin-top:12px}
+.scholarship ul{list-style:none;margin-top:18px}
+.scholarship li{margin:10px 0;font-size:14px}
+.scholarship li:before{content:"✓";color:var(--orange);font-weight:900;margin-right:10px}
+
+/* FEATURES */
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.feature{
+  background:#0b2446;border:1px solid #25496d;
+  border-radius:13px;padding:22px;text-align:center;
+  transition:.3s;
+}
+.feature:hover{border-color:var(--orange);transform:translateY(-5px)}
+.feature .symbol{font-size:30px;margin-bottom:12px}
+.feature h3{font-size:15px;margin-bottom:8px}
+.feature p{font-size:12px;color:var(--muted);line-height:1.7}
+
+/* CONTACT */
+.contact{background:#091e3a}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px}
+.contact-card{
+  padding:25px;background:#102b4d;border-radius:15px;
+  border:1px solid #294d70;
+}
+.contact-card h3{margin-bottom:18px;color:var(--orange)}
+.contact-card p{font-size:14px;color:#d5e2f2;line-height:2}
+.contact-card a{color:white}
+.contact-card a:hover{color:var(--orange)}
+
+/* FOOTER */
+footer{background:#030e20;padding:30px 0;text-align:center}
+footer p{font-size:12px;color:#9fb1c9;line-height:2}
+footer strong{color:var(--orange)}
+
+/* REVEAL ANIMATION */
+.reveal{
+  opacity:0;transform:translateY(25px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.reveal.show{opacity:1;transform:translateY(0)}
+
+/* MOBILE */
+@media(max-width:850px){
+  .navlinks{
+    display:none;position:absolute;top:76px;left:0;width:100%;
+    background:#06172f;padding:22px;flex-direction:column;
+    align-items:flex-start;border-top:1px solid #244568;
+  }
+  .navlinks.open{display:flex}
+  .menu-btn{display:block}
+  .call{display:none}
+  .course-grid{grid-template-columns:repeat(2,1fr)}
+  .hero{min-height:480px;background-position:58% center}
+  .hero-content{padding:65px 0}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .scholarship-inner{display:block}
+  .scholarship-inner .btn{margin-top:22px}
+}
+@media(max-width:520px){
+  .topbar{font-size:10px}
+  .logo{font-size:22px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .stat strong{font-size:24px}
+  .course-grid{gap:11px}
+  .course img{height:115px}
+  .course-info{padding:12px}
+  .course h3{font-size:13px}
+  .course p{font-size:11px}
+  .feature-grid{grid-template-columns:repeat(2,1fr)}
+  .about-points{grid-template-columns:1fr 1fr}
+  section{padding:55px 0}
+  .hero p{font-size:14px}
 }
 </style>
 </head>
+
 <body>
-<div class="top">ADMISSIONS OPEN | BUILD YOUR DIGITAL FUTURE WITH MICROLINK</div>
+
+<div class="topbar">
+  ★ 23+ YEARS OF TRUST &nbsp; | &nbsp; SINCE 2003
+  &nbsp; | &nbsp; 10,000+ STUDENTS TRAINED
+</div>
+
 <header>
-<div class="logo">MICRO<span>LINK</span></div>
-<nav>
-<a href="#home">Home</a>
-<a href="#about">About</a>
-<a href="#courses">Courses</a>
-<a href="#scholarship">Scholarship</a>
-<a href="#contact">Contact</a>
-</nav>
+  <div class="container nav">
+    <a href="#home" class="logo">MICRO<span>LINK</span><small>GROUP OF EDUCATION</small></a>
+
+    <nav class="navlinks" id="navlinks">
+      <a href="#home">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#courses">Courses</a>
+      <a href="#scholarship">Scholarship</a>
+      <a href="#student-portal">Student Portal</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a class="call" href="tel:8168553455">☎ 8168-553455</a>
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+  </div>
 </header>
 
-<main>
+<!-- HERO -->
 <div class="hero" id="home">
-<div>
-<div class="tag">SINCE 2003 · 23+ YEARS OF TRUST</div>
-<h1>BUILD YOUR<br><span>DIGITAL FUTURE</span></h1>
-<p>Learn Computer Skills, Artificial Intelligence and Digital Technologies with MicroLink Group of Education, Hisar.</p>
-<a class="btn" href="#courses">EXPLORE COURSES →</a>
-<a class="btn outline" href="#scholarship">SCHOLARSHIP EXAM</a>
-</div>
-<div class="hero-box">
-<strong>23+</strong>
-<h2>YEARS OF EXCELLENCE</h2>
-<p>Building Digital Careers Since 2003</p>
-</div>
+  <div class="glow"></div>
+  <div class="container">
+    <div class="hero-content reveal">
+      <div class="eyebrow">SINCE 2003 • 23+ YEARS OF TRUST</div>
+      <h1>BUILD YOUR <span>DIGITAL FUTURE</span></h1>
+      <p>Learn Computer Skills, Artificial Intelligence and Digital Technologies with MicroLink Group of Education.</p>
+
+      <div class="actions">
+        <a href="#courses" class="btn btn-primary">Explore Courses →</a>
+        <a href="#scholarship" class="btn btn-outline">Scholarship Exam</a>
+      </div>
+    </div>
+  </div>
 </div>
 
-<section id="about">
-<h2 class="section-title">WHY <span>MICROLINK?</span></h2>
-<p class="sub">Your trusted destination for digital education and career skills.</p>
+<!-- STATS -->
 <div class="stats">
-<div class="stat"><strong>2003</strong>Established</div>
-<div class="stat"><strong>10,000+</strong>Students Trained</div>
-<div class="stat"><strong>174+</strong>Courses</div>
+  <div class="container stats-grid">
+    <div class="stat"><strong>2003</strong><span>Established</span></div>
+    <div class="stat"><strong>10,000+</strong><span>Students Trained</span></div>
+    <div class="stat"><strong>174+</strong><span>Courses</span></div>
+    <div class="stat"><strong>ISO</strong><span>9001:2015 Certified</span></div>
+  </div>
 </div>
-</section>
 
+<!-- COURSES -->
 <section id="courses">
-<h2 class="section-title">OUR <span>COURSES</span></h2>
-<p class="sub">Learn skills that prepare you for tomorrow.</p>
-<div class="courses">
-<div class="course"><h3>PDCA with AI</h3><p>Professional Diploma in Computer Application with AI.</p></div>
-<div class="course"><h3>ADCA with AI</h3><p>Advanced Computer Application with modern AI skills.</p></div>
-<div class="course"><h3>Generative AI</h3><p>Explore the future of AI tools and productivity.</p></div>
-<div class="course"><h3>Graphic Designing</h3><p>Creative design and professional visual communication.</p></div>
-<div class="course"><h3>Website Development</h3><p>Learn modern web design and development.</p></div>
-<div class="course"><h3>Tally with GST</h3><p>Accounting, taxation and financial skills.</p></div>
-<div class="course"><h3>Video Editing</h3><p>Learn professional video editing techniques.</p></div>
-<div class="course"><h3>Digital Marketing</h3><p>Master digital promotion and online marketing.</p></div>
-<div class="course"><h3>Computer Teacher Training</h3><p>Build skills for computer education and training.</p></div>
-</div>
+  <div class="container">
+    <div class="section-title reveal">
+      <small>LEARN • PRACTICE • GROW</small>
+      <h2>Our Professional Courses</h2>
+      <p>Practical computer education for today's digital careers.</p>
+    </div>
+
+    <div class="course-grid">
+
+      <div class="course reveal">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80" alt="Computer application">
+        <div class="course-info"><h3>PDCA with AI</h3><p>Professional Diploma in Computer Applications with AI.</p><a href="#contact">Enquire Now →</a></div>
+      </div>
+
+      <div class="course reveal">
+        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=700&q=80" alt="Students learning">
+        <div class="course-info"><h3>ADCA with AI</h3><p>Advanced computer applications and practical skills.</p><a href="#contact">Enquire Now →</a></div>
+      </div>
+
+      <div class="course reveal">
+        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=700&q=80" alt="Artificial intelligence">
+        <div class="course-info"><h3>Generative AI</h3><p>Explore AI tools, productivity and creative applications.</p><a href="#contact">Enquire Now →</a></div>
+      </div>
+
+      <div class="course reveal">
+        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=700&q=80" alt="Graphic design">
+        <div class="course-info"><h3>Graphic Designing</h3><p>Learn creative design and visual communication.</p><a href="#contact">Enquire Now →</a></div>
+      </div>
+
+      <div class="course reveal">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=80" alt="Website development">
+        <div class="course-info"><h3>Website Development</h3><p>Build modern websites and learn web technologies.</p><a href="#contact">Enquire Now →</a></div>
+      </div>
+
+      <div class="course reveal">
+        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=700&q=80" alt="Accounting">
+        <div class="course-info"><h3>Tally with GST</h3><p>Computerized accounting and GST fundamentals.</p><a href="#contact">Enquire Now →</a></div>
+      </div>
+
+      <div class="course reveal">
+        <img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=700&q=80" alt="Video editing">
+        <div class="course-info"><h3>Video Editing</h3><p>Learn video creation and editing techniques.</p><a href="#contact">Enquire Now →</a></div>
+      </div>
+
+      <div class="course reveal">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80" alt="Digital marketing">
+        <div class="course-info"><h3>Digital Marketing</h3><p>Learn online marketing and digital promotion skills.</p><a href="#contact">Enquire Now →</a></div>
+      </div>
+
+    </div>
+  </div>
 </section>
 
-<section class="scholar" id="scholarship">
-<h2>MICROLINK <span style="color:#FF7A00">SCHOLARSHIP EXAM</span></h2>
-<p>Discover your potential. Test your knowledge. Earn a scholarship.</p>
-<p>Explore examination notifications, registration, admit cards, results and certificates.</p>
-<a class="btn" href="mailto:officialmicrolink@gmail.com?subject=Scholarship%20Examination%20Enquiry">SCHOLARSHIP ENQUIRY →</a>
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="reveal">
+      <img class="about-img" src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=85" alt="Technology learning environment">
+    </div>
+    <div class="reveal">
+      <small style="color:#ff8500;font-weight:900;letter-spacing:2px">ABOUT MICROLINK</small>
+      <h2>Building Digital Careers Since 2003</h2>
+      <p>MicroLink Group of Education is committed to practical computer education, professional skills and digital learning. Our focus is to help students build confidence and prepare for a technology-driven future.</p>
+      <div class="about-points">
+        <div class="point">✓ Practical Learning</div>
+        <div class="point">✓ Experienced Faculty</div>
+        <div class="point">✓ Individual Attention</div>
+        <div class="point">✓ Career Guidance</div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section>
-<h2 class="section-title">OUR <span>STRENGTHS</span></h2>
-<p class="sub">A learning environment focused on skills and growth.</p>
-<div class="features">
-<div class="feature"><h3>Modern Computer Lab</h3><p>Practical computer learning environment.</p></div>
-<div class="feature"><h3>Experienced Faculty</h3><p>Guidance and individual attention.</p></div>
-<div class="feature"><h3>Practical Learning</h3><p>Learn through projects and practice.</p></div>
-<div class="feature"><h3>Student Portal</h3><p>Digital learning and student support.</p></div>
-<div class="feature"><h3>AI Education</h3><p>Learn emerging digital technologies.</p></div>
-<div class="feature"><h3>Career Guidance</h3><p>Build confidence and career skills.</p></div>
-</div>
+<!-- SCHOLARSHIP -->
+<section class="scholarship" id="scholarship">
+  <div class="container scholarship-inner">
+    <div class="reveal">
+      <small style="color:#fff;font-weight:900;letter-spacing:2px">TEST YOUR KNOWLEDGE</small>
+      <h2>MICROLINK SCHOLARSHIP EXAM</h2>
+      <p>Discover your potential. Participate in scholarship examinations and take a step towards your digital future.</p>
+      <ul>
+        <li>Scholarship opportunities for eligible participants</li>
+        <li>Certificates for examination participants</li>
+        <li>Rank-based scholarship structure</li>
+        <li>Updates for upcoming examinations</li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <a class="btn btn-primary" href="tel:8168553455">Enquire / Register →</a>
+    </div>
+  </div>
 </section>
 
+<!-- STUDENT PORTAL -->
+<section id="student-portal">
+  <div class="container">
+    <div class="section-title reveal">
+      <small>YOUR LEARNING SPACE</small>
+      <h2>Student Portal</h2>
+      <p>Access student services and important examination updates.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature reveal"><div class="symbol">🎓</div><h3>Student Information</h3><p>Student records and learning-related information.</p></div>
+      <div class="feature reveal"><div class="symbol">📝</div><h3>Exam Updates</h3><p>Upcoming examination schedules and announcements.</p></div>
+      <div class="feature reveal"><div class="symbol">🏆</div><h3>Results & Certificates</h3><p>Examination results and certificate information.</p></div>
+    </div>
+    <p style="text-align:center;color:#aebed2;font-size:12px;margin-top:22px">Online student login and examination services will be activated in a future portal update.</p>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="about">
+  <div class="container">
+    <div class="section-title reveal">
+      <small>WHY CHOOSE US</small>
+      <h2>The MicroLink Advantage</h2>
+    </div>
+    <div class="feature-grid">
+      <div class="feature reveal"><div class="symbol">💻</div><h3>Modern Computer Lab</h3><p>Practical learning environment.</p></div>
+      <div class="feature reveal"><div class="symbol">👨‍🏫</div><h3>Experienced Faculty</h3><p>Guidance for better learning.</p></div>
+      <div class="feature reveal"><div class="symbol">🎯</div><h3>Individual Attention</h3><p>Focus on student progress.</p></div>
+      <div class="feature reveal"><div class="symbol">⚡</div><h3>Power Backup</h3><p>Support for uninterrupted learning.</p></div>
+      <div class="feature reveal"><div class="symbol">💧</div><h3>Filtered Water</h3><p>A comfortable learning environment.</p></div>
+      <div class="feature reveal"><div class="symbol">📈</div><h3>Career Guidance</h3><p>Support for future opportunities.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
 <section class="contact" id="contact">
-<h2 class="section-title">CONNECT WITH <span>MICROLINK</span></h2>
-<p>Azad Nagar, Gali No. 2, Near Hanuman Mandir, Hisar, Haryana</p>
-<p>Phone: 8168553455</p>
-<p>Email: officialmicrolink@gmail.com</p>
-<a class="btn" href="https://wa.me/918168553455">CHAT ON WHATSAPP</a>
-<a class="btn outline" href="tel:8168553455">CALL NOW</a>
+  <div class="container">
+    <div class="section-title reveal">
+      <small>GET IN TOUCH</small>
+      <h2>Start Your Digital Journey</h2>
+      <p>Contact MicroLink Group of Education for course and admission enquiries.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <h3>Contact Information</h3>
+        <p>📍 Azad Nagar, Gali No. 2, Near Hanuman Mandir, Hisar, Haryana</p>
+        <p>☎ <a href="tel:8168553455">8168-553455</a></p>
+        <p>✉ <a href="mailto:officialmicrolink@gmail.com">officialmicrolink@gmail.com</a></p>
+        <p>🕒 Contact us for class and admission timings.</p>
+      </div>
+      <div class="contact-card reveal">
+        <h3>Quick Enquiry</h3>
+        <p>Want to know about courses, fees or scholarship examinations?</p>
+        <p style="margin-top:20px">
+          <a class="btn btn-primary" href="https://wa.me/918168553455?text=Hello%20MicroLink%2C%20I%20want%20course%20information.">WhatsApp Enquiry →</a>
+        </p>
+        <p style="margin-top:20px;font-size:12px">MicroLink Group of Education<br>Building Digital Careers Since 2003</p>
+      </div>
+    </div>
+  </div>
 </section>
-</main>
+
 <footer>
-<strong>MICROLINK GROUP OF EDUCATION</strong>
-<p>Building Digital Careers Since 2003</p>
-<p>© 2026 MicroLink Group of Education. All Rights Reserved.</p>
+  <div class="container">
+    <p><strong>MICROLINK GROUP OF EDUCATION</strong></p>
+    <p>Building Digital Careers Since 2003</p>
+    <p>© <span id="year"></span> MicroLink Group of Education. All Rights Reserved.</p>
+  </div>
 </footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById("navlinks").classList.toggle("open");
+}
+document.querySelectorAll("#navlinks a").forEach(function(link){
+  link.addEventListener("click",function(){
+    document.getElementById("navlinks").classList.remove("open");
+  });
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+const observer=new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(function(item){
+  observer.observe(item);
+});
+</script>
+
 </body>
 </html>
