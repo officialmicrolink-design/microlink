@@ -1,1 +1,83 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MicroLink Scholarship Registration</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 25px 15px;
+      font-family: Arial, sans-serif;
+      background: #0b1f4d;
+      color: #fff;
+    }
+    .container {
+      max-width: 520px;
+      margin: 20px auto;
+      padding: 28px;
+      background: #fff;
+      color: #17233d;
+      border-radius: 14px;
+    }
+    h1 { color: #0b1f4d; text-align: center; }
+    p { text-align: center; color: #555; }
+    label { display: block; margin-top: 15px; font-weight: bold; }
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 7px;
+      border: 1px solid #ccc;
+      border-radius: 7px;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 14px;
+      background: #ff7a00;
+      color: white;
+      border: 0;
+      border-radius: 7px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>MICROLINK SCHOLARSHIP TEST 2027</h1>
+    <p>Registration Fee: ₹51</p>
+
+    <form method="POST"
+      action="https://script.google.com/macros/s/AKfycbwMGRcBH4khyHY_6DSSz2TAGO5j00HbK-MIoZ1vvKUklJtQ_Rvt5pi4buY44g-92N8Jvw/exec">
+
+      <input type="hidden" name="examId" value="MSE2027">
+
+      <label>Student Name *</label>
+      <input type="text" name="studentName" required maxlength="100">
+
+      <label>Father's Name *</label>
+      <input type="text" name="fatherName" required maxlength="100">
+
+      <label>Mobile Number *</label>
+      <input type="tel" name="mobile" pattern="[6-9][0-9]{9}" required>
+
+      <label>Email</label>
+      <input type="email" name="email">
+
+      <label>Date of Birth</label>
+      <input type="date" name="dob">
+
+      <label>Address</label>
+      <textarea name="address" rows="3" maxlength="300"></textarea>
+
+      <button type="submit">SUBMIT REGISTRATION</button>
+    </form>
+  </div>
+</body>
+</html>
+
