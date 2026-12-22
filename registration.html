@@ -70,8 +70,8 @@
 <script>
 const registrationType = document.getElementById("registrationType");
 
-registrationType.addEventListener("change", function () {
-  const type = this.value;
+function updateRegistrationView() {
+  const type = registrationType.value;
 
   if (type === "Scholarship") {
     document.getElementById("feeTitle").textContent =
@@ -94,7 +94,10 @@ registrationType.addEventListener("change", function () {
     document.getElementById("feeNote").textContent =
       "Contact MicroLink for registration fee.";
   }
-});
+}
+
+registrationType.addEventListener("change", updateRegistrationView);
+updateRegistrationView();
 </script>
 
     <h3 style="text-align:center;color:#0b1f4d;">
