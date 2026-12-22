@@ -67,39 +67,6 @@
   <p id="feeNote">MicroLink Scholarship Test 2027</p>
 </div>
 
-<script>
-const registrationType = document.getElementById("registrationType");
-
-function updateRegistrationView() {
-  const type = registrationType.value;
-
-  if (type === "Scholarship") {
-    document.getElementById("feeTitle").textContent =
-      "Scholarship Registration Fee";
-    document.getElementById("feeAmount").textContent = "₹51";
-    document.getElementById("feeNote").textContent =
-      "MicroLink Scholarship Test 2027";
-  } else if (type === "Computer Course") {
-    document.getElementById("feeTitle").textContent =
-      "Computer Course Admission";
-    document.getElementById("feeAmount").textContent =
-      "Fee as per selected course";
-    document.getElementById("feeNote").textContent =
-      "Course fee will be confirmed by MicroLink.";
-  } else {
-    document.getElementById("feeTitle").textContent =
-      "Other Registration";
-    document.getElementById("feeAmount").textContent =
-      "Fee to be confirmed";
-    document.getElementById("feeNote").textContent =
-      "Contact MicroLink for registration fee.";
-  }
-}
-
-registrationType.addEventListener("change", updateRegistrationView);
-updateRegistrationView();
-</script>
-
     <h3 style="text-align:center;color:#0b1f4d;">
   Pay Registration Fee: ₹51
 </h3>
@@ -144,6 +111,36 @@ updateRegistrationView();
       <button type="submit">SUBMIT REGISTRATION</button>
     </form>
   </div>
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const registrationType = document.getElementById("registrationType");
+
+  function updateRegistrationView() {
+    const type = registrationType.value;
+
+    if (type === "Scholarship") {
+      document.getElementById("feeTitle").textContent = "Scholarship Registration Fee";
+      document.getElementById("feeAmount").textContent = "₹51";
+      document.getElementById("feeNote").textContent = "MicroLink Scholarship Test 2027";
+
+    } else if (type === "Computer Course") {
+      document.getElementById("feeTitle").textContent = "Computer Course Admission";
+      document.getElementById("feeAmount").textContent = "Fee as per selected course";
+      document.getElementById("feeNote").textContent = "Course fee will be confirmed by MicroLink.";
+
+    } else {
+      document.getElementById("feeTitle").textContent = "Other Registration";
+      document.getElementById("feeAmount").textContent = "Fee to be confirmed";
+      document.getElementById("feeNote").textContent = "Contact MicroLink for registration fee.";
+    }
+  }
+
+  registrationType.addEventListener("change", updateRegistrationView);
+  updateRegistrationView();
+
+});
+</script>
 </body>
 </html>
 
