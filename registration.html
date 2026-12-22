@@ -67,7 +67,7 @@
   <p id="feeNote">MicroLink Scholarship Test 2027</p>
 </div>
 
-    <h3 style="text-align:center;color:#0b1f4d;">
+    <h3 id="qrPaymentTitle" style="text-align:center;color:#0b1f4d;">
   Pay Registration Fee: ₹51
 </h3>
 <img src="https://raw.githubusercontent.com/officialmicrolink-design/microlink/main/microlink-payment-qr.webp.jpeg"
@@ -76,7 +76,7 @@
      margin:15px auto;border:1px solid #ddd;
      border-radius:10px;">
 
-<p style="color:#333;font-weight:bold;">
+<p id="qrPaymentNote" style="color:#333;font-weight:bold;text-align:center;">
   Scan QR Code and pay exactly ₹51 using PhonePe.
 </p>
 
@@ -118,7 +118,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function updateRegistrationView() {
     const type = registrationType.value;
+const qrTitle = document.getElementById("qrPaymentTitle");
+const qrNote = document.getElementById("qrPaymentNote");
 
+if (type === "Scholarship") {
+  qrTitle.textContent = "Pay Scholarship Registration Fee: ₹51";
+  qrNote.textContent = "Scan QR Code and pay exactly ₹51 using PhonePe.";
+} else if (type === "Computer Course") {
+  qrTitle.textContent = "Pay Computer Course Fee";
+  qrNote.textContent = "Scan QR Code and pay the confirmed course fee.";
+} else {
+  qrTitle.textContent = "Pay Registration Fee";
+  qrNote.textContent = "Scan QR Code and pay the confirmed registration amount.";
+}
     if (type === "Scholarship") {
       document.getElementById("feeTitle").textContent = "Scholarship Registration Fee";
       document.getElementById("feeAmount").textContent = "₹51";
