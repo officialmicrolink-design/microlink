@@ -136,7 +136,11 @@ button:hover {
 </head>
 <body>
   <div class="container">
-    <h1>MICROLINK</h1>
+   <img
+  src="https://officialmicrolink-design.github.io/microlink/logo.png"
+  alt="MicroLink Golden Logo"
+  style="display:block;width:100px;height:100px;object-fit:contain;margin:0 auto 12px;">
+<h1>MICROLINK</h1>
 <h2 style="color:#0b1f4d;text-align:center;">
   STUDENT REGISTRATION PORTAL
 </h2>
@@ -257,6 +261,67 @@ if (type === "Scholarship") {
   updateRegistrationView();
 
 });
+    html {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.container {
+  width: 100%;
+  max-width: 580px;
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+  margin: 15px auto;
+}
+
+form {
+  display: block;
+  width: 100%;
+}
+
+form label,
+form input,
+form select,
+form textarea,
+form button {
+  display: block;
+  width: 100%;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 8px;
+  }
+
+  .container {
+    padding: 20px 15px;
+    margin: 8px auto;
+  }
+
+  .container h1 {
+    font-size: 25px;
+  }
+
+  .container h2 {
+    font-size: 20px;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
 </script>
 </body>
 </html>
