@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enquiry Successful | MicroLink</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;display:flex;align-items:center;
+ justify-content:center;padding:20px;font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#06172f,#102b4d);color:white
+}
+.card{
+ width:100%;max-width:480px;text-align:center;padding:35px 25px;
+ border-radius:20px;background:#102b4d;border:1px solid #345578;
+ box-shadow:0 15px 45px rgba(0,0,0,.35)
+}
+.logo{width:90px;height:90px;object-fit:contain}
+.check{
+ width:65px;height:65px;line-height:65px;margin:15px auto;
+ border-radius:50%;background:#16a36a;font-size:35px
+}
+h1{color:#ff8500;font-size:27px}
+p{color:#d5e2f2;line-height:1.7}
+.details{
+ background:#091e3a;padding:16px;border-radius:12px;
+ margin:22px 0;text-align:left;line-height:2;overflow-wrap:anywhere
+}
+.btn{
+ display:block;padding:14px;margin-top:13px;border-radius:9px;
+ text-decoration:none;font-weight:bold;background:#ff8500;color:#081b34
+}
+.whatsapp{background:#168c57;color:white}
+small{color:#aebed2}
+</style>
+</head>
+
+<body>
+<div class="card">
+
+<img class="logo"
+src="https://officialmicrolink-design.github.io/microlink/logo.png"
+alt="MicroLink Logo">
+
+<div class="check">✓</div>
+
+<h1>Enquiry Submitted Successfully!</h1>
+
+<p>Thank you for choosing MicroLink Group of Education.</p>
+
+<div class="details">
+<strong>Student Name:</strong> <span id="studentName">Student</span><br>
+<strong>Course:</strong> <span id="courseName">Course</span><br>
+<strong>Enquiry ID:</strong> <span id="enquiryId">Received</span><br>
+<strong>Status:</strong> Received
+</div>
+
+<p>Our team will contact you soon regarding your course enquiry.</p>
+
+<a class="btn"
+href="https://officialmicrolink-design.github.io/microlink/">
+Back to Home Page
+</a>
+
+<a class="btn whatsapp"
+href="https://wa.me/918168553455?text=Hello%20MicroLink%2C%20I%20submitted%20a%20course%20enquiry.">
+Contact on WhatsApp
+</a>
+
+<p><small>Building Digital Careers Since 2003</small></p>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+document.getElementById("studentName").textContent =
+params.get("name") || "Student";
+
+document.getElementById("courseName").textContent =
+params.get("course") || "Course";
+
+document.getElementById("enquiryId").textContent =
+params.get("enquiryId") || "Received";
+</script>
+</body>
+</html>
