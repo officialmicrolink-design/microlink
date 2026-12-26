@@ -1,4 +1,8 @@
-
+<div class="course-grid" id="courseGrid">
+  <p style="color:#b9c9df;text-align:center;grid-column:1/-1">
+    Loading Courses...
+  </p>
+</div>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -513,19 +517,11 @@ footer strong{color:var(--orange)}
     placeholder="Email Address"
     style="padding:13px;border-radius:8px;border:1px solid #52708f;">
 
-  <select name="courseName" required
-    style="padding:13px;border-radius:8px;border:1px solid #52708f;">
-    <option value="">Select Course</option>
-    <option>PDCA with AI</option>
-    <option>ADCA with AI</option>
-    <option>Generative AI</option>
-    <option>Graphic Designing</option>
-    <option>Website Development</option>
-    <option>Tally with GST</option>
-    <option>Video Editing</option>
-    <option>Digital Marketing</option>
-    <option>Other</option>
-  </select>
+  <select name="courseName" id="courseSelect" required
+  style="padding:13px;border-radius:8px;border:1px solid #52708f;">
+  <option value="">Loading Courses...</option>
+  <option value="Other">Other</option>
+</select>
 
   <input name="qualification" type="text"
     placeholder="Your Qualification"
@@ -592,6 +588,132 @@ document.querySelectorAll(".reveal").forEach(function(item){
   observer.observe(item);
 });
 </script>
+<script>
+const MICROLINK_API =
+"https://script.google.com/macros/s/AKfycbwMGRcBH4khyHY_6DSSz2TAGO5j00HbK-MIoZ1vvKUklJtQ_Rvt5pi4buY44g-92N8Jvw/exec";
 
+const courseImages = {
+  "PDCA with AI":
+  "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80",
+
+  "ADCA with AI":
+  "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=700&q=80",
+
+  "Applied AI":
+  "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=700&q=80",
+
+  "Computer Teacher Training":
+  "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=700&q=80",
+
+  "App Development":
+  "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=80",
+
+  "Advanced Digital Marketing":
+  "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80",
+
+  "Video Editing":
+  "https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=700&q=80",
+
+  "Graphic Designing":
+  "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=700&q=80",
+
+  "Tally with GST":
+  "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=700&q=80",
+
+  "Data Entry":
+  "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80"
+};
+
+window.microlinkCoursesCallback = function(courses) {
+
+  const grid = document.getElementById("courseGrid");
+  const select = document.getElementById("courseSelect");
+
+  if (!Array.isArray(courses) || courses.length === 0) {
+    grid.textContent = "Courses are currently unavailable.";
+    select.innerHTML = '<option value="">No Courses Available</option><option value="Other">Other</option>';
+    return;
+  }
+
+  grid.innerHTML = "";
+
+  select.innerHTML =
+    '<option value="">Select Course</option>';
+
+  courses.forEach(function(course) {
+
+    const card = document.createElement("div");
+    card.className = "course reveal";
+
+    const img = document.createElement("img");
+    img.src = courseImages[course.name] ||
+      courseImages["PDCA with AI"];
+    img.alt = course.name;
+    img.loading = "lazy";
+
+    const info = document.createElement("div");
+    info.className = "course-info";
+
+    const heading = document.createElement("h3");
+    heading.textContent = course.name;
+
+    const description = document.createElement("p");
+    description.textContent = course.description || course.category || "";
+
+    const details = document.createElement("p");
+    details.style.marginTop = "8px";
+    details.textContent =
+      (course.duration ? "Duration: " + course.duration : "") +
+      (course.fee ? " | Fee: ₹" + course.fee : "");
+
+    const link = document.createElement("a");
+    link.href = "#contact";
+    link.textContent = "Enquire Now →";
+
+    info.appendChild(heading);
+    info.appendChild(description);
+    info.appendChild(details);
+    info.appendChild(link);
+
+    card.appendChild(img);
+    card.appendChild(info);
+
+    grid.appendChild(card);
+
+    const option = document.createElement("option");
+    option.value = course.name;
+    option.textContent = course.name;
+
+    select.appendChild(option);
+
+    // Reveal animation
+    observer.observe(card);
+  });
+
+  const otherOption = document.createElement("option");
+  otherOption.value = "Other";
+  otherOption.textContent = "Other";
+  select.appendChild(otherOption);
+};
+
+(function loadMicroLinkCourses() {
+
+  const script = document.createElement("script");
+
+  script.src = MICROLINK_API +
+    "?action=courses&callback=microlinkCoursesCallback";
+
+  script.onerror = function() {
+    document.getElementById("courseGrid").textContent =
+      "Unable to load courses. Please refresh the page.";
+
+    document.getElementById("courseSelect").innerHTML =
+      '<option value="">Courses could not load</option><option value="Other">Other</option>';
+  };
+
+  document.body.appendChild(script);
+
+})();
+</script>
 </body>
 </html>
