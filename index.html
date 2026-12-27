@@ -274,6 +274,65 @@ footer strong{color:var(--orange)}
   section{padding:55px 0}
   .hero p{font-size:14px}
 }
+  
+/* ABOUT SECTION */
+.about-label {
+  color: #ff8500;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.director-message {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 35px;
+  align-items: center;
+  margin-top: 65px;
+  padding: 35px;
+  background: #10294b;
+  border: 1px solid #244568;
+  border-radius: 18px;
+}
+
+.director-photo img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.director-content h2 {
+  margin: 12px 0 18px;
+}
+
+.director-content h3 {
+  color: #ff8500;
+  margin: 22px 0 5px;
+}
+
+.director-content span,
+.director-tagline {
+  color: #b9c9df;
+}
+
+.director-tagline {
+  font-weight: 700;
+  margin-top: 12px;
+}
+
+@media(max-width:850px) {
+  .director-message {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 22px;
+  }
+
+  .director-photo img {
+    height: 300px;
+    object-position: center 30%;
+  }
+}
+
 </style>
 </head>
 
@@ -324,6 +383,88 @@ footer strong{color:var(--orange)}
     </div>
   </div>
 </div>
+<!-- ABOUT + DIRECTOR MESSAGE -->
+<section class="about" id="about">
+  <div class="container">
+
+    <div class="about-grid">
+
+      <div class="reveal">
+        <img
+          class="about-img"
+          src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=85"
+          alt="MicroLink Technology Education"
+          loading="lazy"
+        >
+      </div>
+
+      <div class="reveal">
+        <small class="about-label">ABOUT MICROLINK</small>
+
+        <h2>Building Digital Careers Since 2003</h2>
+
+        <p>
+          MicroLink Group of Education has been dedicated to
+          practical computer education and professional skill
+          development since 2003.
+        </p>
+
+        <p>
+          Our mission is to empower students with practical
+          knowledge, digital skills and confidence to build
+          successful careers in a technology-driven world.
+        </p>
+
+        <div class="about-points">
+          <div class="point">✓ Practical Learning</div>
+          <div class="point">✓ Experienced Faculty</div>
+          <div class="point">✓ Individual Attention</div>
+          <div class="point">✓ Career Guidance</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- DIRECTOR MESSAGE -->
+    <div class="director-message reveal">
+
+      <div class="director-photo">
+        <img
+          src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=700&q=85"
+          alt="Director of MicroLink"
+          loading="lazy"
+        >
+      </div>
+
+      <div class="director-content">
+        <small class="about-label">A MESSAGE FROM THE DIRECTOR</small>
+
+        <h2>Director's Message</h2>
+
+        <p>
+          At MicroLink, we believe that education is not just
+          about learning technology, but about developing
+          skills, confidence and opportunities.
+        </p>
+
+        <p>
+          Our vision is to provide practical, career-oriented
+          education that helps every student move towards
+          a brighter digital future.
+        </p>
+
+        <h3>Sudhir Sharma</h3>
+        <span>Director, MicroLink Group of Education</span>
+        <p class="director-tagline">
+          Building Digital Careers Since 2003
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
 
 <!-- STATS -->
 <div class="stats">
@@ -352,25 +493,6 @@ footer strong{color:var(--orange)}
   </div>
 </section>
 
-<!-- ABOUT -->
-<section class="about" id="about">
-  <div class="container about-grid">
-    <div class="reveal">
-      <img class="about-img" src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=85" alt="Technology learning environment">
-    </div>
-    <div class="reveal">
-      <small style="color:#ff8500;font-weight:900;letter-spacing:2px">ABOUT MICROLINK</small>
-      <h2>Building Digital Careers Since 2003</h2>
-      <p>MicroLink Group of Education is committed to practical computer education, professional skills and digital learning. Our focus is to help students build confidence and prepare for a technology-driven future.</p>
-      <div class="about-points">
-        <div class="point">✓ Practical Learning</div>
-        <div class="point">✓ Experienced Faculty</div>
-        <div class="point">✓ Individual Attention</div>
-        <div class="point">✓ Career Guidance</div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- SCHOLARSHIP -->
 <section class="scholarship" id="scholarship">
