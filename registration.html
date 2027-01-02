@@ -226,6 +226,20 @@ paymentFrame.addEventListener("load", function () {
     });
   }
 });
+  window.addEventListener("message", function(event) {
+  const frame = document.getElementById("paymentFrame");
+
+  if (event.source !== frame.contentWindow) return;
+
+  if (event.data && event.data.type === "MICROLINK_RESULT_PAGE") {
+    frame.style.height = window.innerHeight + "px";
+
+    window.scrollTo({
+      top: frame.getBoundingClientRect().top + window.scrollY,
+      behavior: "smooth"
+    });
+  }
+});
 </script>
 </body>
 </html>
