@@ -215,6 +215,17 @@ document.addEventListener("DOMContentLoaded",function(){
 
 });
 </script>
+<script>
+const paymentFrame = document.getElementById("paymentFrame");
 
+paymentFrame.addEventListener("load", function () {
+  if (paymentFrame.style.display !== "none") {
+    window.scrollTo({
+      top: paymentFrame.getBoundingClientRect().top + window.scrollY,
+      behavior: "smooth"
+    });
+  }
+});
+</script>
 </body>
 </html>
